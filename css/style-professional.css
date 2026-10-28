@@ -1,0 +1,497 @@
+/* ============================================================
+   STYL: PROFESSIONAL — „black & gold restraint” / executive.
+   Cała strona ciemna (ink), metaliczny akcent złota, display
+   serif w nagłówku, dużo powietrza, cienkie linie zamiast ramek.
+   Wspólny HTML, osobny arkusz — brak zależności od JS.
+   ============================================================ */
+
+:root {
+  /* Tło / powierzchnie */
+  --pro-bg: #0c0f14;
+  --pro-bg-deep: #080a0e;
+  --pro-surface: rgba(255, 255, 255, 0.03);
+  --pro-surface-hover: rgba(255, 255, 255, 0.045);
+
+  /* Typografia */
+  --pro-fg: #eef0f3;
+  --pro-fg-soft: #b9bfc9;
+  --pro-muted: #8b93a1;
+
+  /* Metal: złoto / champagne */
+  --pro-gold: #c9a227;
+  --pro-gold-light: #e8c86a;
+  --pro-gold-deep: #9a7a1c;
+  --pro-gold-soft: rgba(201, 162, 39, 0.14);
+
+  /* Linie */
+  --pro-line: rgba(255, 255, 255, 0.08);
+  --pro-line-strong: rgba(255, 255, 255, 0.16);
+
+  --pro-radius: 3px;
+  --pro-display: "Playfair Display", "Iowan Old Style", "Palatino Linotype",
+    Palatino, Georgia, "Times New Roman", serif;
+  --pro-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --pro-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas,
+    "Liberation Mono", monospace;
+  --pro-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+
+  color-scheme: dark;
+  /* Wymuszamy ciemną paletę niezależnie od ustawień systemu. */
+  accent-color: var(--pro-gold);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--pro-bg-deep);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--pro-sans);
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--pro-fg-soft);
+  background-color: var(--pro-bg);
+  /* Dwie bardzo subtelne poświaty — „szkło” po bokach, bez granatowego pasa. */
+  background-image:
+    radial-gradient(80% 55% at 88% -10%, rgba(201, 162, 39, 0.09) 0%, rgba(201, 162, 39, 0) 62%),
+    radial-gradient(60% 45% at 0% 100%, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 60%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Ziarno / drobny szum — nadaje „papierową” głębię zamiast płaskiej czerni. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* ---------- Nagłówek: hero z polerowanym metalem ---------- */
+
+.pw-header {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 112px 24px 96px;
+}
+
+/* Etykieta nad nazwiskiem — dyskretny „szyld” doradcy. */
+.pw-header::before {
+  content: "Executive advisory · IT strategy · SRE";
+  display: block;
+  margin-bottom: 26px;
+  font-family: var(--pro-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pro-gold);
+  opacity: 0.85;
+}
+
+/* Cienka, złota linia domykająca hero. */
+.pw-header::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(201, 162, 39, 0.5) 0%,
+    rgba(201, 162, 39, 0.12) 38%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+}
+
+.pw-header h1 {
+  margin: 0;
+  max-width: 15ch;
+  font-family: var(--pro-display);
+  font-size: clamp(44px, 7.2vw, 88px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  /* Polerowany metal: jasne górne światło, ciemniejsze złoto w dole. */
+  background-image: linear-gradient(
+    168deg,
+    #fdf3d4 0%,
+    #e8c86a 32%,
+    #c9a227 62%,
+    #8f7016 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-wrap: balance;
+}
+
+/* Fallback dla przeglądarek bez background-clip: text. */
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .pw-header h1 {
+    color: var(--pro-gold-light);
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+.pw-header .pw-tagline {
+  max-width: 56ch;
+  margin: 28px 0 0;
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  color: var(--pro-fg-soft);
+}
+
+.pw-header .pw-tagline::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin-bottom: 22px;
+  background: var(--pro-gold);
+  opacity: 0.7;
+}
+
+/* ---------- Treść: karty z cienką linią, dużo oddechu ---------- */
+
+.pw-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 96px 24px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pw-section {
+  position: relative;
+  grid-column: span 12;
+  padding: 48px 40px 52px;
+  background: var(--pro-surface);
+  border: 1px solid var(--pro-line);
+  border-radius: var(--pro-radius);
+  box-shadow: var(--pro-shadow);
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.pw-section:hover {
+  background: var(--pro-surface-hover);
+  border-color: var(--pro-line-strong);
+}
+
+/* Cienka złota kreska przy etykiecie sekcji zamiast ciężkiego paska. */
+.pw-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 44px;
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--pro-gold), rgba(201, 162, 39, 0));
+}
+
+.pw-section h2 {
+  margin: 0 0 22px;
+  font-family: var(--pro-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pro-gold);
+}
+
+.pw-section p {
+  margin: 0 0 1.1em;
+  width: 100%;
+  max-width: 98ch;
+  font-size: 17.5px;
+  line-height: 1.78;
+  color: var(--pro-fg-soft);
+}
+
+.pw-section p:last-child {
+  margin-bottom: 0;
+}
+
+.pw-section p strong,
+.pw-section p em {
+  color: var(--pro-fg);
+}
+
+.pw-section ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 98ch;
+  display: grid;
+}
+
+.pw-section li {
+  position: relative;
+  padding: 14px 0 14px 30px;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--pro-fg-soft);
+  border-bottom: 1px solid var(--pro-line);
+}
+
+.pw-section li:first-child {
+  padding-top: 0;
+}
+
+.pw-section li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* Złoty romb jako punktor — oszczędny, nie „listowy”. */
+.pw-section li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 1.32em;
+  width: 5px;
+  height: 5px;
+  background: var(--pro-gold);
+  transform: rotate(45deg);
+  opacity: 0.85;
+}
+
+.pw-section li:first-child::before {
+  top: 0.62em;
+}
+
+/* Linki: złoty, animowany podkreślnik. */
+.pw-section a {
+  position: relative;
+  color: var(--pro-gold-light);
+  text-decoration: none;
+  padding-bottom: 2px;
+  overflow-wrap: anywhere;
+  background-image: linear-gradient(var(--pro-gold), var(--pro-gold));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transition: color 200ms ease, background-size 260ms ease;
+}
+
+.pw-section a:hover,
+.pw-section a:focus-visible {
+  color: #f6e2a8;
+  background-image: linear-gradient(var(--pro-gold-light), var(--pro-gold-light));
+  background-size: 100% 2px;
+}
+
+.pw-section a:focus-visible,
+#theme-select:focus-visible {
+  outline: 1px solid var(--pro-gold);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ---------- Stopka ---------- */
+
+.pw-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px 32px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 34px 24px 64px;
+  color: var(--pro-muted);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.35) 100%);
+  border-top: 1px solid var(--pro-line);
+}
+
+.pw-theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pw-theme-switch label {
+  color: var(--pro-muted);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+#theme-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 8px 32px 8px 12px;
+  font-family: var(--pro-sans);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--pro-fg);
+  background-color: rgba(255, 255, 255, 0.02);
+  background-image: linear-gradient(45deg, transparent 50%, var(--pro-gold) 50%),
+    linear-gradient(135deg, var(--pro-gold) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  border: 1px solid var(--pro-line-strong);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+#theme-select:hover {
+  border-color: rgba(201, 162, 39, 0.6);
+  background-color: rgba(201, 162, 39, 0.06);
+}
+
+#theme-select option {
+  background-color: #12161c;
+  color: var(--pro-fg);
+}
+
+/* ---------- Responsywność ---------- */
+
+@media (min-width: 900px) {
+  .pw-section#work {
+    grid-column: span 6;
+  }
+
+  .pw-section#engagements {
+    grid-column: span 6;
+  }
+
+  .pw-section#contact ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+
+  .pw-section#contact li:nth-child(2) {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 820px) {
+  .pw-header {
+    padding: 72px 20px 64px;
+  }
+
+  .pw-header::after {
+    left: 20px;
+    right: 20px;
+  }
+
+  .pw-header h1 {
+    max-width: 100%;
+    font-size: clamp(38px, 10vw, 56px);
+  }
+
+  .pw-container {
+    padding: 64px 20px;
+    gap: 18px;
+  }
+
+  .pw-section {
+    padding: 34px 26px 38px;
+  }
+
+  .pw-section::before {
+    left: 26px;
+  }
+
+  .pw-section p,
+  .pw-section ul {
+    max-width: 100%;
+  }
+
+  .pw-section p {
+    font-size: 16.5px;
+  }
+
+  .pw-section li {
+    font-size: 16px;
+  }
+
+  .pw-footer {
+    padding: 28px 20px 48px;
+  }
+}
+
+@media (max-width: 420px) {
+  .pw-theme-switch {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  #theme-select {
+    max-width: 62%;
+  }
+}
+
+/* ---------- Preferencje systemowe ---------- */
+/* Styl jest z założenia ciemny — jasny motyw systemu go nie rozjaśnia. */
+@media (prefers-color-scheme: light), (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --pro-fg-soft: #e7eaf0;
+    --pro-muted: #b9c0cc;
+    --pro-line: rgba(255, 255, 255, 0.22);
+    --pro-surface: rgba(255, 255, 255, 0.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pw-section,
+  .pw-section a,
+  #theme-select {
+    transition: none;
+  }
+}
+
+::selection {
+  background: rgba(201, 162, 39, 0.3);
+  color: #fffaf0;
+}

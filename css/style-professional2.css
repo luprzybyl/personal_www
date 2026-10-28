@@ -1,0 +1,507 @@
+/* ============================================================
+   STYL: PROFESSIONAL II — „jasny, redakcyjny, executive”.
+   Kontrast wobec wersji czarno-złotej: ciepła biel papieru,
+   cienka duża typografia szeryfowa, numeracja sekcji, dużo
+   powietrza. Arkusz samodzielny — reset, layout, typografia,
+   stopka i select bez dziedziczenia z innych plików.
+   ============================================================ */
+
+:root {
+  /* Powierzchnie */
+  --p2-paper: #faf8f4;
+  --p2-paper-warm: #f2ece1;
+  --p2-card: #ffffff;
+
+  /* Tekst */
+  --p2-ink: #1a1c1e;
+  --p2-ink-soft: #3a4048;
+  --p2-muted: #5f6670;
+
+  /* Akcenty */
+  --p2-navy: #16324f;
+  --p2-gold: #866b38; /* przygaszone złoto — tylko numeracja sekcji */
+
+  /* Linie */
+  --p2-rule: #e3ddd2;
+  --p2-border: #e8e2d7;
+  --p2-border-strong: #d8d1c4;
+
+  --p2-serif: Georgia, "Times New Roman", "Liberation Serif", serif;
+  --p2-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+  --p2-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas,
+    "Liberation Mono", monospace;
+
+  --p2-shadow: 0 1px 2px rgba(20, 20, 20, 0.04);
+  --p2-gutter: 24px;
+  --p2-measure: 1160px;
+
+  /* Paleta wymuszona — systemowy dark mode nie ma nic do gadania. */
+  color-scheme: light;
+  accent-color: var(--p2-navy);
+}
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  background-color: var(--p2-paper);
+  color-scheme: light;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+li,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  font-size: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- Podstawa ---------- */
+
+body {
+  min-height: 100vh;
+  background-color: var(--p2-paper);
+  color: var(--p2-ink);
+  font-family: var(--p2-sans);
+  font-size: 17px;
+  line-height: 1.7;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-kerning: normal;
+}
+
+::selection {
+  background: #16324f;
+  color: #faf8f4;
+}
+
+/* ---------- Hero ---------- */
+
+.pw-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 52vh;
+  max-width: var(--p2-measure);
+  margin: 0 auto;
+  padding: clamp(64px, 11vh, 128px) var(--p2-gutter) clamp(56px, 8vh, 92px);
+  /* Bardzo subtelny kremowy oddech w prawym górnym rogu. */
+  background-image: radial-gradient(
+    62% 88% at 96% -8%,
+    #f2ece1 0%,
+    rgba(242, 236, 225, 0) 72%
+  );
+  background-repeat: no-repeat;
+}
+
+/* Cienka linia domykająca hero. */
+.pw-header::after {
+  content: "";
+  position: absolute;
+  left: var(--p2-gutter);
+  right: var(--p2-gutter);
+  bottom: 0;
+  height: 1px;
+  background: var(--p2-rule);
+}
+
+.pw-header h1 {
+  max-width: 18ch;
+  font-family: var(--p2-serif);
+  font-size: clamp(40px, 6.2vw, 84px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--p2-navy);
+  text-wrap: balance;
+}
+
+.pw-header .pw-tagline {
+  max-width: 56ch;
+  margin-top: 30px;
+  font-family: var(--p2-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.9;
+  letter-spacing: 0.22em;
+  text-wrap: balance;
+  text-transform: uppercase;
+  color: var(--p2-muted);
+}
+
+/* ---------- Kontener ---------- */
+
+.pw-container {
+  display: block;
+  max-width: var(--p2-measure);
+  margin: 0 auto;
+  padding: 0 var(--p2-gutter);
+  counter-reset: p2-sec;
+}
+
+/* ---------- Sekcje ---------- */
+
+.pw-section {
+  position: relative;
+  padding: clamp(72px, 9vw, 112px) 0;
+  border-top: 1px solid var(--p2-rule);
+  counter-increment: p2-sec;
+}
+
+/* Hero kończy się własną linią — pierwsza sekcja jej nie dubluje. */
+.pw-section:first-of-type {
+  border-top: 0;
+  padding-top: clamp(56px, 7vw, 84px);
+}
+
+/* Numer porządkowy sekcji. */
+.pw-section::before {
+  content: counter(p2-sec, decimal-leading-zero);
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--p2-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  color: var(--p2-gold);
+}
+
+.pw-section h2 {
+  margin-bottom: 26px;
+  font-family: var(--p2-serif);
+  font-size: clamp(26px, 2.5vw, 34px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--p2-navy);
+  text-wrap: balance;
+}
+
+/* Etykieta nad tytułem — mała, rozstrzelona, bez ozdób. */
+.pw-section h2::before {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--p2-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--p2-muted);
+}
+
+/* Numeracja sekcji biegnie po kolei: #about 01, #work 02,
+   #engagements 03, #contact 04 (counter-reset w .pw-container). */
+
+.pw-section#about h2::before {
+  content: "Introduction";
+}
+
+.pw-section#work h2::before {
+  content: "Current focus";
+}
+
+.pw-section#engagements h2::before {
+  content: "How I can help";
+}
+
+.pw-section#contact h2::before {
+  content: "Direct contact";
+}
+
+.pw-section p {
+  margin: 0 0 1.1em;
+  width: 100%;
+  max-width: 98ch;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--p2-ink-soft);
+}
+
+/* Ostatni akapit nie zostawia pustego pasa nad linią sekcji. */
+.pw-section p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Listy jako płaskie karty ---------- */
+
+.pw-section ul {
+  width: 100%;
+  max-width: 98ch;
+  padding: 6px 32px;
+  background: var(--p2-card);
+  border: 1px solid var(--p2-border);
+  border-radius: 2px;
+  box-shadow: var(--p2-shadow);
+}
+
+.pw-section li {
+  position: relative;
+  padding: 18px 0 18px 20px;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--p2-ink-soft);
+  border-bottom: 1px solid #f1ece3;
+}
+
+.pw-section li:last-child {
+  border-bottom: 0;
+}
+
+/* Cienki pionowy pasek zamiast punktora. */
+.pw-section li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  bottom: 0.55em;
+  width: 2px;
+  background: var(--p2-navy);
+  opacity: 0.85;
+}
+
+/* ---------- Linki ---------- */
+
+.pw-section a {
+  color: var(--p2-navy);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(22, 50, 79, 0.4);
+  overflow-wrap: anywhere;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.pw-section a:hover,
+.pw-section a:focus-visible {
+  color: var(--p2-gold);
+  text-decoration-color: currentColor;
+}
+
+.pw-section a:focus-visible,
+.pw-footer a:focus-visible {
+  outline: 2px solid var(--p2-navy);
+  outline-offset: 3px;
+}
+
+/* ---------- Stopka ---------- */
+
+.pw-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  margin-top: clamp(48px, 6vw, 72px);
+  /* Pełna szerokość tła, treść wyrównana do kontenera. */
+  padding: 30px max(var(--p2-gutter), calc((100vw - var(--p2-measure)) / 2 + var(--p2-gutter))) 38px;
+  background: var(--p2-paper-warm);
+  border-top: 1px solid var(--p2-rule);
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--p2-muted);
+}
+
+.pw-footer > span {
+  font-size: 12.5px;
+  color: var(--p2-muted);
+}
+
+.pw-theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pw-theme-switch label {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--p2-muted);
+}
+
+#theme-select {
+  appearance: none;
+  -webkit-appearance: none;
+  max-width: 100%;
+  padding: 7px 30px 7px 11px;
+  font-family: var(--p2-sans);
+  font-size: 12.5px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--p2-ink);
+  background-color: #ffffff;
+  /* Delikatny trójkącik zamiast systemowej strzałki. */
+  background-image: linear-gradient(45deg, transparent 50%, var(--p2-navy) 50%),
+    linear-gradient(135deg, var(--p2-navy) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 52%, calc(100% - 11px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  border: 1px solid var(--p2-border-strong);
+  border-radius: 2px;
+  box-shadow: none;
+  cursor: pointer;
+  transition: border-color 160ms ease;
+  color-scheme: light;
+}
+
+#theme-select:hover {
+  border-color: var(--p2-navy);
+}
+
+#theme-select:focus-visible {
+  outline: 2px solid var(--p2-navy);
+  outline-offset: 3px;
+}
+
+#theme-select option {
+  background-color: #ffffff;
+  color: var(--p2-ink);
+}
+
+/* ---------- Responsywność ---------- */
+
+@media (max-width: 900px) {
+  .pw-header {
+    min-height: 46vh;
+  }
+
+  .pw-header h1 {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --p2-gutter: 20px;
+  }
+
+  .pw-header {
+    min-height: 40vh;
+    padding: 56px var(--p2-gutter) 44px;
+  }
+
+  .pw-header .pw-tagline {
+    margin-top: 22px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+  }
+
+  .pw-section {
+    padding: 64px 0;
+  }
+
+  .pw-section:first-of-type {
+    padding-top: 48px;
+  }
+
+  .pw-section h2 {
+    margin-bottom: 20px;
+  }
+
+  .pw-section p,
+  .pw-section ul {
+    max-width: 100%;
+  }
+
+  .pw-section p {
+    font-size: 16.5px;
+  }
+
+  .pw-section ul {
+    padding: 4px 20px;
+  }
+
+  .pw-section li {
+    padding: 15px 0 15px 18px;
+    font-size: 16px;
+  }
+
+  .pw-footer {
+    margin-top: 40px;
+    padding: 26px var(--p2-gutter) 34px;
+    gap: 14px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pw-header h1 {
+    font-size: 40px;
+  }
+
+  .pw-theme-switch {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  #theme-select {
+    max-width: 62%;
+  }
+}
+
+/* ---------- Preferencje systemowe ---------- */
+
+/* Styl jest z założenia jasny — ciemny motyw systemu go nie odwraca. */
+@media (prefers-color-scheme: dark), (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --p2-ink-soft: #1a1c1e;
+    --p2-muted: #454b54;
+    --p2-gold: #6f5626;
+    --p2-rule: #c9c0b0;
+    --p2-border: #c9c0b0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pw-section a,
+  #theme-select {
+    transition: none;
+  }
+}
