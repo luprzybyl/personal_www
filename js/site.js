@@ -5,11 +5,11 @@
   var lang = document.documentElement.lang === 'en' ? 'en' : 'pl';
   var T = {
     pl: {
-      text: 'Za Twoją zgodą włączam Google Analytics, który zapisuje cookies i pomaga mi zrozumieć, jak korzystasz ze strony.',
+      text: 'Za Twoją zgodą włączam Google Analytics, który zapisuje cookies i pomaga mi zrozumieć, jak korzystasz ze strony. Więcej w polityce prywatności.',
       accept: 'Akceptuję', reject: 'Odrzucam', label: 'Zgoda na cookies'
     },
     en: {
-      text: 'With your consent I enable Google Analytics, which sets cookies and helps me understand how the site is used.',
+      text: 'With your consent I enable Google Analytics, which sets cookies and helps me understand how the site is used. Details in the privacy policy.',
       accept: 'Accept', reject: 'Reject', label: 'Cookie consent'
     }
   }[lang];
@@ -80,8 +80,9 @@
     b.className = 'consent';
     b.setAttribute('role', 'dialog');
     b.setAttribute('aria-label', T.label);
-    b.innerHTML = '<p></p><div class="consent__actions"><button type="button" class="button" data-c="granted"></button><button type="button" class="button button--quiet" data-c="denied"></button></div>';
+    b.innerHTML = '<p></p><a class="consent__link" data-privacy></a><div class="consent__actions"><button type="button" class="button" data-c="granted"></button><button type="button" class="button button--quiet" data-c="denied"></button></div>';
     b.querySelector('p').textContent = T.text;
+    var pl=b.querySelector('[data-privacy]'); pl.href=lang==='en'?'/en/privacy.html':'/polityka-prywatnosci.html'; pl.textContent=lang==='en'?'privacy':'prywatność';
     b.querySelector('[data-c="granted"]').textContent = T.accept;
     b.querySelector('[data-c="denied"]').textContent = T.reject;
     b.addEventListener('click', function (e) {

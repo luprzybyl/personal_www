@@ -210,12 +210,16 @@ h2 {
 .link-button { padding: 0; border: 0; background: none; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; }
 .consent { position: fixed; z-index: 50; right: 16px; bottom: 16px; left: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; max-width: 760px; margin: 0 auto; padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--accent); box-shadow: 0 8px 28px rgba(32, 41, 35, .14); }
 .consent p { flex: 1 1 320px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.consent__link { font-size: 12px; }
 .consent__actions { display: flex; gap: 10px; }
 .gains__heading { grid-column: 1 / -1; margin-bottom: 10px; }
 .gains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .gain { padding: 20px; background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--accent); }
 .gain h3 { margin: 0 0 8px; font: 700 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent-dark); }
 .gain p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.legal { max-width: 75ch; }
+.legal h3 { margin: 26px 0 8px; font: 700 13px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-dark); }
+.legal p { margin: 0 0 10px; color: var(--muted); font-size: 15px; line-height: 1.7; }
 @media (max-width: 760px) {
   .site-header, main, .site-footer { width: min(100% - 32px, var(--measure)); }
   .site-header { align-items: flex-start; flex-direction: column; padding: 18px 0; }

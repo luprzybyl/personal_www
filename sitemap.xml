@@ -13,4 +13,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://przybyl.it/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://przybyl.it/"/>
   </url>
+  <url><loc>https://przybyl.it/polityka-prywatnosci.html</loc></url>
+  <url><loc>https://przybyl.it/en/privacy.html</loc></url>
 </urlset>
