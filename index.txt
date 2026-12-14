@@ -1,0 +1,67 @@
+[32m[1m+----------------------------------------------------------------------+[0m
+[32m[1m|[0m  [1mLUKASZ PRZYBYL[0m  -  AI for business: diagnosis, pilot, rollout      [32m[1m|[0m
+[32m[1m+----------------------------------------------------------------------+[0m
+
+[32m[1m:: OFFER ---------------------------------------------------------------[0m
+
+I help businesses get real gains from AI - saved team time. I'm straight about where AI pays off and where
+it doesn't. Diagnosis first, then pilot, production and handover
+of a working solution to your team.
+
+[32m[1m:: EXPERIENCE ----------------------------------------------------------[0m
+
+20+ years in tech. I led engineering, SRE and DevSecOps teams at
+Beekeeper/LumApps, Sumo Logic, Sphera and HolidayCheck, among
+others.
+
+Today I apply that experience at FormiQ, our family manufacturing
+company, where I built a fully automated system covering quotes and
+pricing, production, carrier integrations and invoicing. A quote that used
+to take 20 minutes now takes 4 - five times faster. Several
+autonomous AI agents already work in the production system.
+
+[32m[1m:: DIAGNOSIS -----------------------------------------------------------[0m
+
+We start with a free 30-minute call to understand the problem and
+agree on the scope. If it helps, the next step is a paid analysis
+and a written report - a concrete recommendation, including when
+the right answer is "don't use AI here".
+
+  Analysis and plan   €120 / hour net, 4-hour minimum
+                      First block: €480 net
+
+If it makes sense to continue: a bounded pilot, then production
+and handover of knowledge to your team. Each stage can be the last
+one.
+
+[32m[1m:: TRAINING ------------------------------------------------------------[0m
+
+  90 minutes (theory)              €500 net, up to 15 people
+    The basics of AI and how to use it with care.
+
+  4 hours (theory + practice)      €890 net, up to 12 people
+    A theoretical introduction to AI basics plus a hands-on
+    workshop: each participant gets their own account for the
+    duration of the workshop, builds a first skill, and in groups
+    completes a task with the help of an agent.
+    Includes preparation, materials and a report.
+
+[32m[1m:: PRINCIPLES ----------------------------------------------------------[0m
+
+  * I start with your problem, not the tool - first I understand
+    the process, then I pick the AI, or something simpler.
+  * I say plainly when AI is not the answer - if a simpler
+    solution fits better, I'll explain why.
+  * I work within my expertise - if a project is outside my
+    experience, I'll say so before we start.
+  * I transfer knowledge to your team - after implementation,
+    the system and the skills stay with you.
+
+[32m[1m:: CONTACT -------------------------------------------------------------[0m
+
+  Email     lukasz@przybyl.it
+  LinkedIn  https://www.linkedin.com/in/lukasz-przybyl/
+  WWW       https://przybyl.it/  (PL; English version at /en/)
+
+[2m------------------------------------------------------------------------[0m
+[2m  (C) 2026 Lukasz Przybyl  -  you curled it, you got the tty version[0m

@@ -1,0 +1,13 @@
+# wttr.in mode: curl/wget/httpie dostaja index.txt, przegladarki dostaja HTML.
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # CLI-owe user agenty LUB klient proszacy wprost o text/plain
+  RewriteCond %{HTTP_USER_AGENT} "curl|wget|httpie|fetch|lwp|libwww|aria2|axel|python-requests|go-http-client|postmanruntime|insomnia" [NC,OR]
+  RewriteCond %{HTTP_ACCEPT} ^text/plain [NC]
+
+  # tylko strona glowna (/, /index.html) - reszta zasobow przechodzi normalnie
+  RewriteRule ^(index\.html?)?$ index.txt [L,T=text/plain]
+</IfModule>
