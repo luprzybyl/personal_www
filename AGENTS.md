@@ -5,7 +5,7 @@ Statyczna dwujęzyczna strona ofertowa przybyl.it (HTML + CSS, zero build stepu,
 ## Kluczowe fakty
 
 - Żywe strony: `index.html` (PL) i `en/index.html` (EN). Obie ładują wyłącznie `css/style-hybrid.css`.
-- Pozostałe `css/style-*.css`, `js/style-switch.js`, `preview/`, `img/`, `explorations/` to dziedzictwo/eksperymenty. Nie edytuj ich przy zmianach strony, chyba że użytkownik o to prosi. Nie usuwaj bez pytania.
+- Żywe pliki: `index.html`, `en/index.html`, `css/style-hybrid.css`, `js/site.js`, `img/lukasz.jpg`, `index.txt`, `llms.txt`, `.htaccess`, `robots.txt`, `sitemap.xml`, `deploy.sh`, `tools/`.
 - EN nie jest tłumaczeniem słowo w słowo (inny nagłówek hero, inne CTA) — zachowuj ton, nie kalkuj.
 
 ## Zasady zmian

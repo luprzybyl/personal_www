@@ -9,10 +9,8 @@ Statyczna, dwujęzyczna (PL/EN) one-pager z ofertą Łukasza Przybyła: diagnoza
 | `index.html` | Wersja polska (`/`), `lang="pl"` |
 | `en/index.html` | Wersja angielska (`/en/`), `lang="en"` |
 | `css/style-hybrid.css` | **Jedyny aktywny arkusz** — używany przez obie wersje |
-| `css/style-{terminal,professional,professional2,birthday}.css` | Stare warianty wizualne (nieużywane przez żywe strony) |
-| `js/style-switch.js` | Przełącznik stylów ze starej wersji; żadna strona go już nie ładuje |
-| `explorations/index.html` | Samodzielny podgląd kierunków wizualnych (nie część strony) |
-| `preview/`, `img/` | Zrzuty ekranu ze starych motywów i tło; nieużywane przez żywe strony |
+| `img/` | `lukasz.jpg` — zdjęcie w sekcji „O mnie" |
+| `index.txt`, `llms.txt`, `.htaccess`, `robots.txt`, `sitemap.xml` | Wersja tekstowa dla curl/agentów, opis dla LLM, konfiguracja serwera, SEO |
 
 ## Sekcje strony
 
