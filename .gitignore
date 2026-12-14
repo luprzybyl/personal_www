@@ -1,1 +1,4 @@
 .DS_Store
+.ga-client-secret.json
+.ga-token.json
+__pycache__/

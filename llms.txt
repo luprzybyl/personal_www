@@ -1,0 +1,25 @@
+# Łukasz Przybyl — przybyl.it
+
+> Practical, secure AI for business: AI that saves your team's time. Diagnosis, pilot, production and handover
+> to your team — plus AI training for teams. 20+ years in IT
+> (engineering, SRE, DevSecOps leadership at Beekeeper/LumApps,
+> Sumo Logic, Sphera, HolidayCheck). Concrete result at FormiQ:
+> quote time cut from 20 to 4 minutes (5× faster); several
+> autonomous AI agents run in the production system.
+
+## Pages
+
+- [Home (Polish)](https://przybyl.it/): offer in Polish — diagnosis (500 PLN/h, 4h minimum), pilot, production, AI training.
+- [Home (English)](https://przybyl.it/en/): same offer in English — diagnosis (€120/h, 4h minimum), training €500/€890.
+- [Plain text (tty)](https://przybyl.it/): request with a curl/wget/python user-agent or `Accept: text/plain` for a plain-text summary.
+
+## Services
+
+- **AI diagnosis**: free 30-minute call, then paid analysis with a written report (map of risks, architecture sketch, recommended use case — or reasons not to use AI).
+- **Pilot → production → handover**: each stage can be the last; no lock-in.
+- **Training**: 90 minutes (theory, up to 15 people) or 4 hours (theory + hands-on agent workshop, up to 12 people).
+
+## Contact
+
+- Email: lukasz@przybyl.it
+- LinkedIn: https://www.linkedin.com/in/lukasz-przybyl/

@@ -1,57 +1,137 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Łukasz Przybył – Personal Website</title>
-  <link rel="stylesheet" href="css/style-terminal.css" id="theme-css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bezpieczne zastosowania AI w firmie: diagnoza, pilot, wdrożenie i przekazanie zespołowi.">
+  <title>Łukasz Przybył — AI w firmie</title>
+  <link rel="alternate" hreflang="pl" href="https://przybyl.it/">
+  <link rel="alternate" hreflang="en" href="https://przybyl.it/en/">
+  <link rel="alternate" hreflang="x-default" href="https://przybyl.it/">
+  <link rel="stylesheet" href="css/style-hybrid.css">
+  <script defer src="https://mws03-50113.wykr.es/script.js" data-website-id="37796685-79c4-4959-bdfd-24b98e20a537"></script>
+  <script defer src="js/site.js"></script>
+  <script type="text/plain" data-consent="analytics">
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WR7GX6V3');
+  </script>
 </head>
 <body>
-  <header class="pw-header">
-    <h1>Łukasz Przybył</h1>
-    <p class="pw-tagline">Co-owner at FormiQ. From the business problem to the technical detail, and back.</p>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Łukasz Przybył — początek strony">
+      <span class="brand-mark">ŁP</span><span>Łukasz Przybył</span>
+    </a>
+    <div class="header-tools">
+      <nav class="nav" aria-label="Nawigacja główna">
+        <a data-umami-event="nav-click" data-umami-event-target="diagnosis" href="#dla-firmy">Diagnoza</a>
+        <a data-umami-event="nav-click" data-umami-event-target="training" href="#dla-zespolu">Szkolenie</a>
+        <a data-umami-event="nav-click" data-umami-event-target="contact" href="#kontakt">Kontakt</a>
+      </nav>
+      <nav class="language-switch" aria-label="Wersja językowa">
+        <a data-umami-event="lang-switch" data-umami-event-to="pl" href="/" lang="pl" aria-current="page">PL</a>
+        <a data-umami-event="lang-switch" data-umami-event-to="en" href="/en/" lang="en">EN</a>
+      </nav>
+    </div>
   </header>
-  <main class="pw-container">
-    <section id="about" class="pw-section">
-      <h2>About</h2>
-      <p>Pragmatic technology leader with 20+ years in tech, including 10 years in management. I work from the business problem down to technical detail, and back.</p>
-      <p>Before making FormiQ my main focus, I led engineering, DevSecOps and SRE teams at <a href="https://www.lumapps.com/beekeeper" target="_blank" rel="noopener noreferrer">Beekeeper/LumApps</a>, <a href="https://www.sumologic.com" target="_blank" rel="noopener noreferrer">Sumo Logic</a>, <a href="https://sphera.com" target="_blank" rel="noopener noreferrer">Sphera</a>, <a href="https://www.holidaycheck.de" target="_blank" rel="noopener noreferrer">HolidayCheck</a> and other technology companies. I've built SRE without process theatre, helped integrate teams after acquisitions, and worked through the operating models, ownership and costs behind reliable technology.</p>
-      <p>Alongside leading teams, I still enjoy getting hands-on with architecture, implementation and systems in production.</p>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">AI w firmie · diagnoza · szkolenie · wdrożenie</p>
+        <h1 id="hero-title">AI, które <em>oszczędza czas</em> zespołu.</h1>
+        <p>Pokażę, gdzie u Ciebie AI może się zwrócić: wskażę realne zyski i nauczę zespół używać go bezpiecznie oraz celowo. Mówię wprost, gdzie się zwróci — a gdzie nie.</p>
+        <div class="actions">
+          <a class="button" data-umami-event="cta-contact" data-umami-event-place="hero" href="mailto:lukasz@przybyl.it?subject=Rozmowa%20o%20AI">Umów 30 minut — pokażę, gdzie AI może się zwrócić</a>
+          <a class="button button--quiet" data-umami-event="cta-how-i-start" href="#dla-firmy">Zobacz, jak zaczynam</a>
+        </div>
+      </div>
     </section>
-    <section id="work" class="pw-section">
-      <h2>What I'm working on now</h2>
+
+    <section data-section="gains" class="section gains" aria-label="Co daje dobrze wdrożone AI">
+      <div class="section-heading gains__heading">
+        <h2>Zysk, który da się policzyć.</h2>
+      </div>
+      <div class="gain"><h3>Czas</h3><p>AI do właściwych zadań, nie do wszystkiego. Świadome, celowe użycie — a nie tokeny na sprawdzanie pogody.</p></div>
+      <div class="gain"><h3>Bezpieczeństwo</h3><p>Zespół korzysta z AI bez wycieków danych i bez shadow AI spoza kontroli firmy.</p></div>
+      <div class="gain"><h3>Jakość</h3><p>Lepsze efekty pracy, nie tylko szybsze — bo narzędzie jest dopasowane do problemu.</p></div>
+    </section>
+
+    <section data-section="proof" class="proof" id="doswiadczenie" aria-label="Doświadczenie i przykład praktyczny">
+      <h2 class="proof__title">O mnie</h2>
+      <div class="proof__side">
+        <div class="proof__years">20+<small>lat w IT</small></div>
+        <img class="proof__photo" src="img/lukasz.jpg" alt="Łukasz Przybył" width="430" height="430" loading="lazy">
+      </div>
+      <div class="proof__text">
+        <p>Mam ponad 20 lat doświadczenia w IT. Prowadziłem zespoły engineering, SRE i DevSecOps m.in. w Beekeeper/LumApps, Sumo Logic, Sphera i HolidayCheck.</p>
+        <p>Dziś wykorzystuję to doświadczenie w FormiQ — rodzinnej firmie produkcyjnej. Zamówienia detaliczne zapisywaliśmy kiedyś ołówkiem na kawałkach drewna, a potem przepisywaliśmy do zeszytu. Podstawy systemu ERP stworzyła moja żona w Oracle APEX. Dołączyłem do jego rozwoju, gdy APEX zaczął ograniczać dalszą pracę. Obecnie mamy w pełni zautomatyzowany system, który zarządza ofertami i wycenami, obsługuje produkcję oraz integruje się z przewoźnikami i fakturowaniem. Wycena, która zajmowała 20 minut, zajmuje dziś 4 — pięć razy szybciej. W systemie produkcyjnym pracuje już kilku niezależnych agentów AI.</p>
+      </div>
+      <div class="proof__names">Beekeeper / LumApps · Sumo Logic · Sphera · HolidayCheck</div>
+    </section>
+
+    <section data-section="diagnosis" class="section" id="dla-firmy">
+      <div class="section-heading">
+        <h2 id="diagnosis-title">Zacznijmy od diagnozy, nie od wdrożenia.</h2>
+      </div>
+      <div class="diagnosis">
+        <div class="diagnosis__body">
+          <p>Najpierw bezpłatna, 30-minutowa rozmowa, żeby zrozumieć problem i uzgodnić zakres. Potem płatna analiza zakończona raportem. Otrzymujesz konkretną rekomendację — także wtedy, gdy wniosek brzmi: „nie wdrażajmy tu AI”.</p>
+          <ul class="deliverables">
+            <li>Mapa ryzyk i danych w kontekście bezpieczeństwa</li>
+            <li>Szkic architektury</li>
+            <li>Rekomendowany use case — albo argumenty za innym rozwiązaniem</li>
+          </ul>
+        </div>
+        <aside class="price" aria-label="Stawka za analizę">
+          <span class="price__label">Analiza i plan</span>
+          <strong>500 zł / h</strong>
+          <p>netto · minimum 4 godziny<br>Przygotowanie, analiza, raport i omówienie wyniku.</p>
+          <span class="price__minimum">Pierwszy blok: 2 000 zł netto</span>
+        </aside>
+      </div>
+    </section>
+
+    <section data-section="path" class="section" aria-labelledby="path-title">
+      <div class="section-heading">
+        <h2 id="path-title">Każdy etap może być ostatnim.</h2>
+      </div>
+      <ol class="path">
+        <li><strong>Diagnoza</strong><span>Ustalamy, co ma sens i jakie są ryzyka.</span></li>
+        <li><strong>Pilot</strong><span>Sprawdzamy rozwiązanie na ograniczonym zakresie.</span></li>
+        <li><strong>Produkcja i przekazanie</strong><span>Uruchamiamy je i przekazujemy zespołowi kompetencje.</span></li>
+      </ol>
+    </section>
+
+    <section data-section="training" class="section training" id="dla-zespolu">
+      <div>
+        <h2>Szkolenie i warsztat</h2>
+        <p>Przystępne wprowadzenie do działania LLM i agentów, ich ograniczeń, bezpiecznego korzystania oraz pracy z kontekstem. Przykłady dobieram do rozmowy z uczestnikami.</p>
+        <ul class="training__points">
+          <li><strong>Szkolenie 90 minut</strong><span>Uczestnicy rozumieją podstawy AI i zasady ostrożnego korzystania. To wprowadzenie, nie warsztat budowania agentów.</span></li>
+          <li><strong>Warsztat 4 godziny</strong><span>Zawiera szkolenie teoretyczne z podstaw AI. Każdy uczestnik otrzymuje własne konto na czas warsztatu, buduje pierwszy skill, w grupach wykonuje zadanie z pomocą agenta. W cenie przygotowanie, materiały i raport.</span></li>
+        </ul>
+      </div>
+      <div class="training__prices">
+        <aside data-variant="90-min" class="price price--compact" aria-label="90 minut: teoria"><span class="price__label">90 minut: teoria</span><strong>2 000 zł</strong><p>netto · do 15 osób</p></aside>
+        <aside data-variant="4-hour" class="price price--compact" aria-label="4 godziny: teoria + praktyka"><span class="price__label">4 godziny: teoria + praktyka</span><strong>3 500 zł</strong><p>netto · do 12 osób</p></aside>
+      </div>
+    </section>
+
+    <section data-section="principles" class="section principles" aria-labelledby="principles-title">
+      <div><h2 id="principles-title">Jak pracuję.</h2></div>
       <ul>
-        <li><strong><a href="https://formiq.pl/" target="_blank" rel="noopener noreferrer">FormiQ</a></strong> — I co-own the business and lead its IT. I’ve built the systems that let our 30-person manufacturing business handle retail and wholesale side by side.</li>
-        <li><strong><a href="https://buzzdrop.io/" target="_blank" rel="noopener noreferrer">Buzzdrop.io</a></strong> — I'm building a service for secure, one-time sharing of sensitive files.</li>
-      </ul>
-    </section>
-    <section id="engagements" class="pw-section">
-      <h2>Services</h2>
-      <p>Alongside my work at FormiQ, I make room for practical technology work.</p>
-      <p>For a small business, that might mean an AI workshop or finding an automation or integration worth doing.</p>
-      <p>For a technology team, a second opinion on SRE, reliability or architecture, or help delivering a defined change and handing it back to the team.</p>
-      <p>If either is on your list, I’m open to a conversation.</p>
-    </section>
-    <section id="contact" class="pw-section">
-      <h2>Contact</h2>
-      <ul>
-        <li>Email: <a href="mailto:lukasz@przybyl.it">lukasz@przybyl.it</a></li>
-        <li>LinkedIn: <a href="https://www.linkedin.com/in/lukasz-przybyl/">linkedin.com/in/lukasz-przybyl</a></li>
+        <li><strong>Zaczynam od problemu, nie od narzędzia.</strong> Najpierw rozumiem proces, potem dobieram AI — albo coś prostszego.</li>
+        <li><strong>Mówię wprost, gdy AI nie jest odpowiedzią.</strong> Jeśli prostsze rozwiązanie pasuje lepiej, uzasadnię to.</li>
+        <li><strong>Pracuję w zakresie swoich kompetencji.</strong> Temat poza moim doświadczeniem odrzucam przed rozpoczęciem pracy.</li>
+        <li><strong>Przekazuję kompetencje zespołowi.</strong> Po wdrożeniu system i wiedza zostają w firmie.</li>
       </ul>
     </section>
   </main>
-  <footer class="pw-footer">
-    <span>© 2026 Łukasz Przybył</span>
-    <div class="pw-theme-switch">
-      <label for="theme-select">Choose style:</label>
-      <select id="theme-select" aria-label="Choose page style">
-        <option value="terminal">Terminal</option>
-        <option value="professional">Professional (black &amp; gold)</option>
-        <option value="professional2">Professional II (light, editorial)</option>
-        <option value="birthday">Birthday</option>
-      </select>
-    </div>
+
+  <footer data-section="contact" class="site-footer" id="kontakt">
+    <span>Masz konkretny problem do sprawdzenia?</span>
+    <a data-umami-event="contact-email" data-umami-event-place="footer" href="mailto:lukasz@przybyl.it">lukasz@przybyl.it</a>
+    <a data-umami-event="contact-linkedin" href="https://www.linkedin.com/in/lukasz-przybyl/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <button type="button" class="link-button" data-consent-open>Ustawienia cookies</button>
   </footer>
-  <script src="js/style-switch.js"></script>
 </body>
 </html>
