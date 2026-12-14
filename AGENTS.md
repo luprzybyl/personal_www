@@ -33,3 +33,9 @@ Brak testów i lintera. `.venv` istnieje, ale projekt nie ma kodu Pythona (poza 
 ## Serwer (produkcja)
 
 - `przybyl.it` serwuje różne treści wg User-Agenta (`vary: User-Agent`): curl i klienty tekstowe dostają ASCII-owy easter egg w stylu terminala, przeglądarki — właściwą stronę. Przy weryfikacji produkcji używaj nagłówka `-A "Mozilla/5.0 ..."`, nie gołego `curl`.
+
+## Weryfikacja produkcji
+
+Po deployu: `python3 tools/check_site.py` — sprawdza strony, tagi analityki/SEO, kotwice, 404 i routing tekstowy (curl vs przegladarka).
+
+CSP w `.htaccess`: kazde nowe zewnetrzne narzedzie (skrypt, iframe, API) wymaga dopisania do `script-src`/`connect-src`.
