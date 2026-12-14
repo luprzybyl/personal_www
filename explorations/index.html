@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trzy robocze kierunki wizualne dla oferty Łukasza Przybyła.">
+  <title>przybyl.it — trzy kierunki wizualne</title>
+  <style>
+    /* ----- Explorer shell: not part of the proposed website ----- */
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; }
+    button, a { font: inherit; }
+    .copy-en { display: none; }
+    body[data-lang="en"] .copy-pl { display: none !important; }
+    body[data-lang="en"] .copy-en { display: initial !important; }
+    .explorer {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 10px clamp(14px, 4vw, 48px);
+      color: #202821; background: #f0eee8; border-bottom: 1px solid #d8d4c9;
+      box-shadow: 0 2px 12px rgba(22, 29, 25, .08);
+    }
+    .explorer__label { min-width: 0; }
+    .explorer__label strong { display: block; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
+    .explorer__label span { display: block; margin-top: 2px; color: #62675f; font-size: 11px; }
+    .explorer__choices { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    .explorer__choices button {
+      min-height: 40px; padding: 8px 12px; border: 1px solid #bbb9af; border-radius: 3px;
+      color: #202821; background: transparent; cursor: pointer; font-size: 12px; font-weight: 700;
+    }
+    .explorer__choices button[aria-pressed="true"] { color: #fff; background: #26352f; border-color: #26352f; }
+    .explorer__choices button:focus-visible { outline: 3px solid #bb5e3c; outline-offset: 2px; }
+    .explorer__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
+    .explorer__languages { display: flex; align-items: center; gap: 4px; padding-left: 10px; border-left: 1px solid #c8c4b9; }
+    .explorer__languages button { min-width: 40px; min-height: 40px; padding: 8px 10px; border: 1px solid #bbb9af; border-radius: 3px; color: #202821; background: transparent; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .explorer__languages button[aria-pressed="true"] { color: #fff; background: #26352f; border-color: #26352f; }
+    .explorer__languages button:focus-visible { outline: 3px solid #bb5e3c; outline-offset: 2px; }
+    @media (max-width: 720px) {
+      .explorer { align-items: flex-start; flex-direction: column; }
+      .explorer__choices { justify-content: flex-start; }
+      .explorer__tools { justify-content: flex-start; }
+    }
+
+    /* ----- Shared content tokens and components ----- */
+    body[data-style="editorial"] {
+      --bg: #f8f7f2; --surface: #fffefa; --ink: #202923; --muted: #566159;
+      --line: #d9ddd5; --accent: #a45135; --accent-2: #31544a; --soft: #efeee7;
+      --display: Georgia, "Times New Roman", serif; --body: Arial, Helvetica, sans-serif;
+      --mono: "Liberation Mono", Consolas, monospace; --radius: 4px;
+      color-scheme: light; background: var(--bg); color: var(--ink);
+    }
+    body[data-style="terminal"] {
+      --bg: #111815; --surface: #18221d; --ink: #e8eee9; --muted: #b3c0b7;
+      --line: #34483c; --accent: #a9e6bd; --accent-2: #e2bb72; --soft: #1c2922;
+      --display: "Liberation Mono", Consolas, monospace; --body: Arial, Helvetica, sans-serif;
+      --mono: "Liberation Mono", Consolas, monospace; --radius: 2px;
+      color-scheme: dark; background: var(--bg); color: var(--ink);
+    }
+    body[data-style="production"] {
+      --bg: #f1eee5; --surface: #fbf9f2; --ink: #252a28; --muted: #5e645e;
+      --line: #d4cec0; --accent: #b45436; --accent-2: #284c50; --soft: #e8e3d6;
+      --display: Georgia, "Times New Roman", serif; --body: Arial, Helvetica, sans-serif;
+      --mono: "Liberation Mono", Consolas, monospace; --radius: 0;
+      color-scheme: light; background: var(--bg); color: var(--ink);
+    }
+    body[data-style="hybrid"] {
+      --bg: #f8f7f2; --surface: #fffefa; --ink: #202923; --muted: #566159;
+      --line: #d9ddd5; --accent: #315f49; --accent-2: #284c50; --soft: #efeee7;
+      --display: Georgia, "Times New Roman", serif; --body: Arial, Helvetica, sans-serif;
+      --mono: "Liberation Mono", Consolas, monospace; --radius: 4px;
+      color-scheme: light; background: var(--bg); color: var(--ink);
+    }
+    .site { min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--body); transition: background-color .25s, color .25s; }
+    .site-header, main, .site-footer { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .site-header { display: flex; justify-content: space-between; align-items: center; gap: 22px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 700; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--accent); color: var(--accent); font: 700 13px var(--mono); }
+    .nav { display: flex; align-items: center; gap: 22px; font-size: 13px; }
+    .nav a { color: var(--muted); text-decoration: none; }
+    .nav a:hover, .nav a:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+    .eyebrow { margin: 0 0 16px; color: var(--accent); font: 700 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr); align-items: end; gap: clamp(28px, 6vw, 84px); padding: clamp(58px, 8vw, 100px) 0 66px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 14ch; margin-bottom: 22px; font: 400 clamp(40px, 6.2vw, 76px)/1.04 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+    .hero-copy > p:not(.eyebrow) { max-width: 58ch; margin-bottom: 26px; color: var(--muted); font-size: 17px; line-height: 1.65; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 11px 17px; border: 1px solid var(--accent); color: var(--bg); background: var(--accent); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .button:hover, .button:focus-visible { filter: brightness(1.1); outline: 2px solid var(--accent); outline-offset: 3px; }
+    .button--quiet { color: var(--ink); background: transparent; border-color: var(--line); }
+    .hero-note { padding: 22px; border: 1px solid var(--line); background: var(--surface); }
+    .hero-note__label { display: block; margin-bottom: 12px; color: var(--accent); font: 700 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .hero-note p { margin: 0; font: 400 19px/1.45 var(--display); }
+    .flow-map { display: none; }
+    .flow-map figcaption { display: grid; gap: 7px; }
+    .flow-map__eyebrow { color: var(--accent); font: 700 10px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .flow-map figcaption strong { font: 400 25px/1.15 var(--display); }
+    .flow-lane { position: relative; display: grid; gap: 7px; margin: 23px 0 0; padding: 0; list-style: none; }
+    .flow-lane::before { content: ""; position: absolute; left: 15px; top: 17px; bottom: 17px; width: 1px; background: var(--line); }
+    .flow-lane li { position: relative; display: grid; grid-template-columns: 32px 1fr; align-items: center; gap: 13px; min-height: 48px; }
+    .flow-lane li > span { display: grid; place-items: center; width: 31px; height: 31px; color: var(--surface); background: var(--accent-2); font: 700 10px var(--mono); }
+    .flow-lane b { display: block; margin-bottom: 2px; font-size: 13px; }
+    .flow-lane small { display: block; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .proof { display: grid; grid-template-columns: .65fr 1.35fr; gap: 26px 48px; padding: 28px 0 34px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .proof__years { color: var(--accent); font: 400 36px/1 var(--display); }
+    .proof__years small { display: block; margin-top: 8px; color: var(--muted); font: 700 10px/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+    .proof__text p { max-width: 75ch; margin: 0 0 11px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .proof__text p:last-child { margin-bottom: 0; }
+    .proof__names { grid-column: 2; color: var(--ink); font: 700 11px/1.7 var(--mono); }
+    .section { padding: clamp(56px, 7vw, 88px) 0; border-bottom: 1px solid var(--line); }
+    .section-heading { display: grid; grid-template-columns: .65fr 1.35fr; gap: 18px 48px; align-items: start; margin-bottom: 30px; }
+    .section-heading .eyebrow { margin: 8px 0 0; }
+    h2 { max-width: 20ch; margin-bottom: 0; font: 400 clamp(30px, 4vw, 48px)/1.1 var(--display); letter-spacing: -.025em; text-wrap: balance; }
+    .diagnosis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 310px); gap: 38px; align-items: start; }
+    .diagnosis__body > p { max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .deliverables { margin: 23px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .deliverables li { padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 14px; }
+    .deliverables li::before { content: "↳"; margin-right: 10px; color: var(--accent); font-family: var(--mono); }
+    .price { padding: 24px; color: var(--ink); background: var(--soft); border: 1px solid var(--line); }
+    .price__label { display: block; margin-bottom: 10px; color: var(--muted); font: 700 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .price strong { display: block; font: 700 32px/1.1 var(--body); letter-spacing: -.04em; }
+    .price p { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .price__minimum { display: block; margin-top: 22px; padding-top: 17px; border-top: 1px solid var(--line); font: 700 13px/1.5 var(--mono); }
+    .path { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 34px 0 0; padding: 0; list-style: none; counter-reset: stages; }
+    .path li { position: relative; padding: 18px 22px 5px 0; border-top: 1px solid var(--accent); counter-increment: stages; }
+    .path li::before { content: "0" counter(stages); display: block; margin-bottom: 13px; color: var(--accent); font: 700 11px var(--mono); }
+    .path li + li { padding-left: 22px; border-left: 1px solid var(--line); }
+    .path strong { display: block; margin-bottom: 7px; font: 700 15px var(--body); }
+    .path span { display: block; max-width: 31ch; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .training { display: grid; grid-template-columns: 1fr auto; gap: 26px; align-items: center; }
+    .training h2 { margin-bottom: 14px; }
+    .training p:not(.eyebrow) { max-width: 65ch; margin-bottom: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .training__meta { display: flex; flex-direction: column; gap: 6px; min-width: 150px; padding-left: 22px; border-left: 1px solid var(--line); font: 700 12px/1.5 var(--mono); }
+    .training__meta span:last-child { color: var(--muted); font-weight: 400; }
+    .principles { display: grid; grid-template-columns: .65fr 1.35fr; gap: 18px 48px; }
+    .principles h2 { font-size: clamp(28px, 3.4vw, 40px); }
+    .principles ul { margin: 0; padding: 0; list-style: none; }
+    .principles li { padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .principles li:first-child { border-top: 1px solid var(--line); }
+    .principles strong { color: var(--ink); }
+    .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 26px 0 38px; color: var(--muted); font-size: 13px; }
+    .site-footer a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+    /* ----- Option 1: editorial / technical ----- */
+    body[data-style="editorial"] h1 em { color: var(--accent); font-style: normal; }
+    body[data-style="editorial"] .hero-note { border-top: 3px solid var(--accent); }
+    body[data-style="editorial"] .price { border-top: 3px solid var(--accent-2); }
+    body[data-style="editorial"] .proof__names { letter-spacing: .025em; }
+
+    /* ----- Selected direction: editorial base with restrained technical cues ----- */
+    body[data-style="hybrid"] h1 em { color: var(--accent); font-style: normal; }
+    body[data-style="hybrid"] .hero-copy { padding-left: 18px; border-left: 2px solid var(--accent); }
+    body[data-style="hybrid"] .hero-note { color: #f1f5f1; background: #203029; border: 1px solid #3b5145; border-top: 3px solid #a9e6bd; }
+    body[data-style="hybrid"] .hero-note__label { color: #a9e6bd; }
+    body[data-style="hybrid"] .hero-note p { color: #f1f5f1; }
+    body[data-style="hybrid"] .price { border-left: 2px solid var(--accent); }
+    body[data-style="hybrid"] .proof__years { font-family: var(--mono); font-weight: 700; }
+    body[data-style="hybrid"] .proof__names { color: var(--accent); letter-spacing: .015em; }
+    body[data-style="hybrid"] .path li::before { letter-spacing: .08em; }
+    body[data-style="hybrid"] .button { font-family: var(--mono); }
+
+    /* ----- Option 2: restrained terminal; no fake window chrome or scanlines ----- */
+    body[data-style="terminal"] .site-header { border-bottom-color: var(--line); }
+    body[data-style="terminal"] .brand-mark { border-color: var(--accent); }
+    body[data-style="terminal"] .hero { grid-template-columns: minmax(0, 1.2fr) minmax(270px, .8fr); align-items: stretch; padding-top: 70px; }
+    body[data-style="terminal"] .hero-copy { padding-left: 22px; border-left: 2px solid var(--accent); }
+    body[data-style="terminal"] h1 { max-width: 16ch; font-size: clamp(34px, 5vw, 60px); letter-spacing: -.06em; }
+    body[data-style="terminal"] .hero-note { position: relative; align-self: center; background: var(--surface); }
+    body[data-style="terminal"] .hero-note__label::before { content: "> "; color: var(--accent-2); }
+    body[data-style="terminal"] .hero-note p { font: 400 14px/1.7 var(--mono); }
+    body[data-style="terminal"] .proof { grid-template-columns: 160px 1fr; border-color: var(--line); }
+    body[data-style="terminal"] .proof__years { font: 700 30px/1.1 var(--mono); }
+    body[data-style="terminal"] .proof__names { color: var(--accent); }
+    body[data-style="terminal"] h2 { font: 700 clamp(23px, 3vw, 35px)/1.25 var(--body); letter-spacing: -.02em; }
+    body[data-style="terminal"] .section-heading { grid-template-columns: 150px 1fr; }
+    body[data-style="terminal"] .section-heading .eyebrow { color: var(--accent); }
+    body[data-style="terminal"] .diagnosis { grid-template-columns: minmax(0, 1fr) 260px; }
+    body[data-style="terminal"] .price { border-left: 2px solid var(--accent); }
+    body[data-style="terminal"] .path { display: block; margin-left: 8px; border-left: 1px solid var(--line); }
+    body[data-style="terminal"] .path li { padding: 0 0 24px 26px; border: 0; }
+    body[data-style="terminal"] .path li::before { position: absolute; left: -7px; top: 0; padding: 2px 0; background: var(--bg); }
+    body[data-style="terminal"] .path li + li { padding-left: 26px; border: 0; }
+    body[data-style="terminal"] .path strong { font: 700 14px var(--mono); }
+    body[data-style="terminal"] .deliverables li::before { content: "[+]"; }
+    body[data-style="terminal"] .button { color: #111815; font-family: var(--mono); }
+    body[data-style="terminal"] .button--quiet { color: var(--ink); }
+    body[data-style="terminal"] .training__meta { border-left-color: var(--accent); }
+
+    /* ----- Option 3: production / process-led, warm but not rustic ----- */
+    body[data-style="production"] .site-header { border-bottom: 0; }
+    body[data-style="production"] .brand-mark { color: var(--accent-2); border-color: var(--accent-2); }
+    body[data-style="production"] .hero { grid-template-columns: minmax(0, 1fr) minmax(300px, .88fr); align-items: center; padding: 52px 0 60px; }
+    body[data-style="production"] h1 { max-width: 13ch; font-size: clamp(42px, 6vw, 72px); }
+    body[data-style="production"] .hero-note { display: none; }
+    body[data-style="production"] .flow-map { display: block; grid-column: 2; grid-row: 1; align-self: center; padding: 27px; background: var(--surface); border: 1px solid var(--line); }
+    body[data-style="production"] .proof { grid-template-columns: 180px 1fr; background: var(--soft); padding: 26px; border: 0; }
+    body[data-style="production"] .proof__years { color: var(--accent-2); }
+    body[data-style="production"] .proof__names { color: var(--accent-2); }
+    body[data-style="production"] .section { border-bottom: 0; }
+    body[data-style="production"] .section-heading { display: block; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+    body[data-style="production"] .section-heading .eyebrow { margin: 0 0 13px; }
+    body[data-style="production"] .diagnosis { grid-template-columns: minmax(0, 1fr) 300px; }
+    body[data-style="production"] .price { background: var(--accent-2); color: #fff; border: 0; }
+    body[data-style="production"] .price p, body[data-style="production"] .price__label { color: #d6e1dc; }
+    body[data-style="production"] .price__minimum { border-color: rgba(255,255,255,.28); }
+    body[data-style="production"] .path { grid-template-columns: 1fr; margin-top: 25px; }
+    body[data-style="production"] .path li, body[data-style="production"] .path li + li { display: grid; grid-template-columns: 58px 170px 1fr; gap: 10px; align-items: start; padding: 15px 0; border: 0; border-top: 1px solid var(--line); }
+    body[data-style="production"] .path li::before { margin: 0; }
+    body[data-style="production"] .path strong { margin: 0; }
+    body[data-style="production"] .path span { max-width: none; }
+    body[data-style="production"] .training { padding: 28px; background: var(--soft); }
+    body[data-style="production"] .training__meta { border-color: var(--accent); }
+
+    @media (max-width: 760px) {
+      .site-header, main, .site-footer { width: min(100% - 32px, 1120px); }
+      .site-header { align-items: flex-start; flex-direction: column; padding: 18px 0; }
+      .nav { flex-wrap: wrap; gap: 12px 18px; }
+      .hero, body[data-style="terminal"] .hero, body[data-style="production"] .hero { grid-template-columns: 1fr; gap: 28px; padding: 52px 0 42px; }
+      body[data-style="production"] .flow-map { grid-column: 1; grid-row: auto; }
+      h1 { max-width: 13ch; }
+      .hero-note { max-width: 520px; }
+      .proof, body[data-style="terminal"] .proof, body[data-style="production"] .proof { grid-template-columns: 1fr; gap: 14px; }
+      .proof__names { grid-column: auto; }
+      .section-heading, body[data-style="terminal"] .section-heading { grid-template-columns: 1fr; gap: 12px; }
+      .section-heading .eyebrow { margin: 0; }
+      .diagnosis, body[data-style="terminal"] .diagnosis, body[data-style="production"] .diagnosis { grid-template-columns: 1fr; }
+      .path { grid-template-columns: 1fr; }
+      .path li, .path li + li { padding: 15px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+      body[data-style="terminal"] .path { margin-left: 8px; }
+      body[data-style="production"] .path li, body[data-style="production"] .path li + li { grid-template-columns: 42px 1fr; gap: 5px 10px; }
+      body[data-style="production"] .path span { grid-column: 2; }
+      .training, body[data-style="production"] .training { grid-template-columns: 1fr; }
+      .training__meta { flex-direction: row; flex-wrap: wrap; padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+      .principles { grid-template-columns: 1fr; }
+      .site-footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 430px) {
+      .explorer__choices button { flex: 1 1 auto; padding-inline: 8px; font-size: 11px; }
+      h1 { font-size: 39px; }
+      .hero-copy > p:not(.eyebrow) { font-size: 15px; }
+      .button { width: 100%; }
+      .price strong { font-size: 29px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body data-style="hybrid" data-lang="pl">
+  <div class="explorer" aria-label="Przełącznik szkiców">
+    <div class="explorer__label">
+      <strong>Kierunki wizualne</strong>
+      <span>04 rozwija wybrane 01 + 02; szkic PL/EN, strona produkcyjna nietknięta.</span>
+    </div>
+    <div class="explorer__tools">
+      <div class="explorer__choices" role="group" aria-label="Wybierz kierunek wizualny">
+        <button type="button" data-choice="editorial" aria-pressed="false">01 · Redakcyjny</button>
+        <button type="button" data-choice="terminal" aria-pressed="false">02 · Terminal stonowany</button>
+        <button type="button" data-choice="production" aria-pressed="false">03 · Proces / produkcja</button>
+        <button type="button" data-choice="hybrid" aria-pressed="true">04 · Hybryda 01 + 02</button>
+      </div>
+      <div class="explorer__languages" role="group" aria-label="Language / język">
+        <button type="button" data-lang-choice="pl" aria-pressed="true">PL</button>
+        <button type="button" data-lang-choice="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="site">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Łukasz Przybył — początek strony">
+        <span class="brand-mark">ŁP</span><span>Łukasz Przybył</span>
+      </a>
+      <nav class="nav" aria-label="Navigation">
+        <a href="#diagnoza"><span class="copy-pl" lang="pl">Diagnoza</span><span class="copy-en" lang="en">Diagnosis</span></a>
+        <a href="#szkolenie"><span class="copy-pl" lang="pl">Szkolenie</span><span class="copy-en" lang="en">Training</span></a>
+        <a href="#kontakt"><span class="copy-pl" lang="pl">Kontakt</span><span class="copy-en" lang="en">Contact</span></a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="copy-pl" lang="pl">AI w firmie · diagnoza · wdrożenie</span><span class="copy-en" lang="en">AI for business · assessment · implementation</span></p>
+          <h1 id="hero-title"><span class="copy-pl" lang="pl">AI ma sens wtedy, gdy rozwiązuje <em>konkretny problem.</em></span><span class="copy-en" lang="en">AI should earn its place in your business.</span></h1>
+          <p><span class="copy-pl" lang="pl">Pomagam firmom ocenić, gdzie AI może się przydać, jak użyć go bezpiecznie i co zrobić dalej — od diagnozy po przekazanie działającego rozwiązania zespołowi.</span><span class="copy-en" lang="en">I help businesses work out where AI can solve a real problem, how to use it safely, and what it takes to move beyond a pilot.</span></p>
+          <div class="actions">
+            <a class="button" href="mailto:lukasz@przybyl.it"><span class="copy-pl" lang="pl">Porozmawiajmy 30 minut</span><span class="copy-en" lang="en">Talk through a problem — 30 minutes, no charge</span></a>
+            <a class="button button--quiet" href="#diagnoza"><span class="copy-pl" lang="pl">Zobacz, jak zaczynam</span><span class="copy-en" lang="en">See how I start</span></a>
+          </div>
+        </div>
+        <aside class="hero-note">
+          <span class="hero-note__label"><span class="copy-pl" lang="pl">Zasada pracy</span><span class="copy-en" lang="en">How I work</span></span>
+          <p><span class="copy-pl" lang="pl">Jeśli AI nie jest właściwym rozwiązaniem, powiem dlaczego i wskażę sensowniejszą drogę.</span><span class="copy-en" lang="en">If AI is the wrong answer, I’ll explain why and point to a better route.</span></p>
+        </aside>
+        <figure class="flow-map" aria-label="Assessment, pilot and handover">
+          <figcaption>
+            <span class="flow-map__eyebrow"><span class="copy-pl" lang="pl">Od problemu do przekazania</span><span class="copy-en" lang="en">From problem to handover</span></span>
+            <strong><span class="copy-pl" lang="pl">Bez rozwiązania na pokaz.</span><span class="copy-en" lang="en">Beyond a demo.</span></strong>
+          </figcaption>
+          <ol class="flow-lane">
+            <li><span>01</span><div><b><span class="copy-pl" lang="pl">Diagnoza</span><span class="copy-en" lang="en">Assessment</span></b><small><span class="copy-pl" lang="pl">Ustalamy, czy warto działać.</span><span class="copy-en" lang="en">Decide whether to proceed.</span></small></div></li>
+            <li><span>02</span><div><b><span class="copy-pl" lang="pl">Pilot</span><span class="copy-en" lang="en">Pilot</span></b><small><span class="copy-pl" lang="pl">Sprawdzamy wybrane zastosowanie.</span><span class="copy-en" lang="en">Test one selected use case.</span></small></div></li>
+            <li><span>03</span><div><b><span class="copy-pl" lang="pl">Produkcja</span><span class="copy-en" lang="en">Production</span></b><small><span class="copy-pl" lang="pl">Uruchamiamy i przekazujemy zespołowi.</span><span class="copy-en" lang="en">Deploy it and hand it to your team.</span></small></div></li>
+          </ol>
+        </figure>
+      </section>
+
+      <section class="proof" id="doswiadczenie" aria-label="Experience and practical example">
+        <div class="proof__years">20+<small><span class="copy-pl" lang="pl">lat w IT</span><span class="copy-en" lang="en">years in tech</span></small></div>
+        <div class="proof__text">
+          <p><span class="copy-pl" lang="pl">Mam ponad 20 lat doświadczenia w IT. Prowadziłem zespoły engineering, SRE i DevSecOps m.in. w Beekeeper/LumApps, Sumo Logic, Sphera i HolidayCheck.</span><span class="copy-en" lang="en">I have more than 20 years in technology, including leadership roles across engineering, SRE and DevSecOps at Beekeeper/LumApps, Sumo Logic, Sphera and HolidayCheck.</span></p>
+          <p><span class="copy-pl" lang="pl">Dziś wykorzystuję to doświadczenie w FormiQ — rodzinnej firmie produkcyjnej. Zamówienia detaliczne zapisywaliśmy kiedyś ołówkiem na kawałkach drewna, a potem przepisywaliśmy do zeszytu. Podstawy systemu ERP stworzyła moja żona w Oracle APEX. Dołączyłem do jego rozwoju, gdy APEX zaczął ograniczać dalszą pracę. Obecnie mamy w pełni zautomatyzowany system, który zarządza ofertami i wycenami, obsługuje produkcję oraz integruje się z przewoźnikami i fakturowaniem.</span><span class="copy-en" lang="en">Today, I apply that experience at FormiQ, our family manufacturing business. We used to write retail orders in pencil on scraps of wood, then copy them into a notebook. My wife built the foundations of our ERP in Oracle APEX. I joined its development when APEX began limiting what we could do. Today, we have a fully automated system that manages offers and quotes, handles production, and integrates with carriers and invoicing.</span></p>
+        </div>
+        <div class="proof__names">Beekeeper / LumApps · Sumo Logic · Sphera · HolidayCheck</div>
+      </section>
+
+      <section class="section" id="diagnoza">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="copy-pl" lang="pl">01 / Główna ścieżka</span><span class="copy-en" lang="en">01 / First step</span></p>
+          <h2><span class="copy-pl" lang="pl">Zacznijmy od diagnozy, nie od wdrożenia.</span><span class="copy-en" lang="en">Start with a diagnosis, not a deployment.</span></h2>
+        </div>
+        <div class="diagnosis">
+          <div class="diagnosis__body">
+            <p><span class="copy-pl" lang="pl">Najpierw bezpłatna, 30-minutowa rozmowa, żeby zrozumieć problem i uzgodnić zakres. Potem płatna analiza zakończona raportem. Otrzymujesz konkretną rekomendację — także wtedy, gdy wniosek brzmi: „nie wdrażajmy tu AI”.</span><span class="copy-en" lang="en">We start with a free 30-minute call to understand the problem and agree on the scope. If I can help, the next step is a paid analysis and written report. You get a clear recommendation, including when the right answer is: “don’t use AI here.”</span></p>
+            <ul class="deliverables">
+              <li><span class="copy-pl" lang="pl">Mapa ryzyk i danych w kontekście bezpieczeństwa</span><span class="copy-en" lang="en">A map of data and security risks</span></li>
+              <li><span class="copy-pl" lang="pl">Szkic architektury</span><span class="copy-en" lang="en">An architecture sketch</span></li>
+              <li><span class="copy-pl" lang="pl">Rekomendowany use case — albo argumenty za innym rozwiązaniem</span><span class="copy-en" lang="en">A recommended use case — or reasons to choose another solution</span></li>
+            </ul>
+          </div>
+          <aside class="price" aria-label="Assessment rate / Stawka za analizę">
+            <span class="price__label"><span class="copy-pl" lang="pl">Analiza i plan</span><span class="copy-en" lang="en">Analysis and plan</span></span>
+            <strong><span class="copy-pl" lang="pl">500 zł / h</span><span class="copy-en" lang="en">€120 / hour</span></strong>
+            <p><span class="copy-pl" lang="pl">netto · minimum 4 godziny<br>Przygotowanie, analiza, raport i omówienie wyniku.</span><span class="copy-en" lang="en">net · 4-hour minimum<br>Includes preparation, analysis, the report and review call.</span></p>
+            <span class="price__minimum"><span class="copy-pl" lang="pl">Pierwszy blok: 2 000 zł netto</span><span class="copy-en" lang="en">First block: €480 net</span></span>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="path-title">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="copy-pl" lang="pl">02 / Jeśli idziemy dalej</span><span class="copy-en" lang="en">02 / If we continue</span></p>
+          <h2 id="path-title"><span class="copy-pl" lang="pl">Każdy etap może być ostatnim.</span><span class="copy-en" lang="en">Each stage can stand on its own.</span></h2>
+        </div>
+        <ol class="path">
+          <li><strong><span class="copy-pl" lang="pl">Diagnoza</span><span class="copy-en" lang="en">Diagnosis</span></strong><span><span class="copy-pl" lang="pl">Ustalamy, co ma sens i jakie są ryzyka.</span><span class="copy-en" lang="en">Decide what makes sense and identify the risks.</span></span></li>
+          <li><strong><span class="copy-pl" lang="pl">Pilot</span><span class="copy-en" lang="en">Pilot</span></strong><span><span class="copy-pl" lang="pl">Sprawdzamy rozwiązanie na ograniczonym zakresie.</span><span class="copy-en" lang="en">Test the solution against a bounded use case.</span></span></li>
+          <li><strong><span class="copy-pl" lang="pl">Produkcja i przekazanie</span><span class="copy-en" lang="en">Production and handover</span></strong><span><span class="copy-pl" lang="pl">Uruchamiamy je i przekazujemy zespołowi kompetencje.</span><span class="copy-en" lang="en">Deploy it and hand the knowledge to your team.</span></span></li>
+        </ol>
+      </section>
+
+      <section class="section training" id="szkolenie">
+        <div>
+          <p class="eyebrow"><span class="copy-pl" lang="pl">03 / Osobna oferta</span><span class="copy-en" lang="en">03 / Standalone training</span></p>
+          <h2><span class="copy-pl" lang="pl">Szkolenie AI dla zespołu</span><span class="copy-en" lang="en">AI training for your team</span></h2>
+          <p><span class="copy-pl" lang="pl">Przystępne wprowadzenie do działania LLM i agentów, ich ograniczeń, bezpiecznego korzystania oraz pracy z kontekstem. Stały program; przykłady dobieram do rozmowy z uczestnikami.</span><span class="copy-en" lang="en">An introduction to how LLMs and agents work, where they fail, and how to use them more safely. The core presentation stays the same; I bring in examples relevant to the people in the room.</span></p>
+        </div>
+        <div class="training__meta"><span><span class="copy-pl" lang="pl">90 minut</span><span class="copy-en" lang="en">90 minutes</span></span><span><span class="copy-pl" lang="pl">do 15 osób</span><span class="copy-en" lang="en">up to 15 people</span></span></div>
+      </section>
+
+      <section class="section principles" aria-labelledby="principles-title">
+        <div><p class="eyebrow"><span class="copy-pl" lang="pl">Moje granice</span><span class="copy-en" lang="en">Clear boundaries</span></p><h2 id="principles-title"><span class="copy-pl" lang="pl">Bez sprzedawania na siłę.</span><span class="copy-en" lang="en">No selling AI for its own sake.</span></h2></div>
+        <ul>
+          <li><strong><span class="copy-pl" lang="pl">Nie wciskam AI.</span><span class="copy-en" lang="en">I won’t push AI.</span></strong> <span class="copy-pl" lang="pl">Jeśli prostsze rozwiązanie lepiej pasuje, uzasadnię to.</span><span class="copy-en" lang="en">If a simpler solution fits better, I’ll explain why.</span></li>
+          <li><strong><span class="copy-pl" lang="pl">Nie udaję kompetencji.</span><span class="copy-en" lang="en">I don’t fake expertise.</span></strong> <span class="copy-pl" lang="pl">Jeśli temat wykracza poza moje doświadczenie, powiem to przed rozpoczęciem pracy.</span><span class="copy-en" lang="en">If a project is outside my expertise, I’ll say so before we start.</span></li>
+          <li><strong><span class="copy-pl" lang="pl">Nie buduję zależności.</span><span class="copy-en" lang="en">I don’t create dependency.</span></strong> <span class="copy-pl" lang="pl">Wdrożenie kończy się przekazaniem zespołowi.</span><span class="copy-en" lang="en">Every implementation ends with a handover to your team.</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="kontakt">
+      <span><span class="copy-pl" lang="pl">Masz konkretny problem do sprawdzenia?</span><span class="copy-en" lang="en">Have a specific problem to assess?</span></span>
+      <a href="mailto:lukasz@przybyl.it">lukasz@przybyl.it</a>
+      <span><span class="copy-pl" lang="pl">Artykuły i przemyślenia — osobno od oferty.</span><span class="copy-en" lang="en">Articles and notes — separate from the offer.</span></span>
+    </footer>
+  </div>
+  <script>
+    const buttons = [...document.querySelectorAll('[data-choice]')];
+    const languageButtons = [...document.querySelectorAll('[data-lang-choice]')];
+    function setStyle(style) {
+      document.body.dataset.style = style;
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.choice === style)));
+    }
+    buttons.forEach(button => button.addEventListener('click', () => setStyle(button.dataset.choice)));
+    function setLanguage(language) {
+      document.body.dataset.lang = language;
+      document.documentElement.lang = language;
+      languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.langChoice === language)));
+      document.title = language === 'en' ? 'Łukasz Przybył — AI for business' : 'Łukasz Przybył — AI w firmie';
+    }
+    languageButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.langChoice)));
+    const params = new URLSearchParams(location.search);
+    const requestedStyle = params.get('style');
+    if (buttons.some(button => button.dataset.choice === requestedStyle)) setStyle(requestedStyle);
+    const requestedLanguage = params.get('lang');
+    if (requestedLanguage === 'en' || requestedLanguage === 'pl') setLanguage(requestedLanguage);
+  </script>
+</body>
+</html>
