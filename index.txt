@@ -22,7 +22,7 @@ autonomous AI agents already work in the production system.
 
 [32m[1m:: DIAGNOSIS -----------------------------------------------------------[0m
 
-We start with a free 30-minute call to understand the problem and
+We start with a free 30-minute call to understand your needs and
 agree on the scope. If it helps, the next step is a paid analysis
 and a written report - a concrete recommendation, including when
 the right answer is "don't use AI here".
